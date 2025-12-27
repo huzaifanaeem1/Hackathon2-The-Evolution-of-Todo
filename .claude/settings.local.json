@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch --all --prune)",
+      "Bash(powershell -Command \".specify/scripts/powershell/create-new-feature.ps1 -Json -Number 1 -ShortName ''todo-cli-app'' -Description ''Phase I — Todo In-Memory Python Console App''\")",
+      "Bash(powershell -Command \".specify/scripts/powershell/create-new-feature.ps1 -Json -Number 1 -ShortName ''todo-cli-app'' -FeatureDescription ''Phase I — Todo In-Memory Python Console App''\")",
+      "Bash(powershell -Command \".specify/scripts/powershell/setup-plan.ps1 -Json\")",
+      "Bash(powershell -Command \".specify/scripts/powershell/check-prerequisites.ps1 -Json\")",
+      "Bash(powershell -Command \".specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks\")",
+      "Bash(git rev-parse --git-dir)",
+      "Bash(.specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)",
+      "Bash(ls -la *.md)",
+      "Bash(python -m src.cli.main)",
+      "Bash(python test_features.py)",
+      "Bash(timeout 5s python -m src.cli.main)",
+      "Bash(python -m unittest tests.unit.test_task_service -v)",
+      "Bash(python -m unittest tests.integration.test_todo_workflow -v)",
+      "Bash(python final_test.py)",
+      "Bash(git add .)"
+    ]
+  }
+}

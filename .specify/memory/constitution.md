@@ -1,55 +1,79 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A → 1.0.0 (Initial version)
+- Modified principles: N/A (New constitution)
+- Added sections: Core Principles (I-VI), Additional Constraints, Development Workflow, Governance
+- Removed sections: N/A
+- Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ updated
+  - .specify/templates/spec-template.md ✅ updated
+  - .specify/templates/tasks-template.md ✅ updated
+  - .specify/templates/commands/*.md ⚠ pending review
+- Follow-up TODOs: None
+-->
+
+# The Evolution of Todo – Phase I (In-Memory CLI App) Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. No Manual Coding (NON-NEGOTIABLE)
+All code must be generated via Claude Code; Humans only write specifications, plans, and feedback; No hand-written code is allowed in the implementation phase.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Spec-Driven Development (NON-NEGOTIABLE)
+Development must follow the sequence: Constitution → Specification → Plan → Tasks → Implementation; Every change must be traceable to a spec; No implementation without corresponding specification.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Clean Architecture First
+Maintain clear separation of concerns; No monolithic scripts; Create readable, maintainable Python structure; Follow established architectural patterns.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Deterministic & Testable Behavior
+Each feature must be predictable; No hidden state or side effects; All behavior must be deterministic and testable; Implement comprehensive testing for all features.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Scope Discipline (NON-NEGOTIABLE)
+This phase is CLI-only; In-memory storage only (no files, no DB); No async, no networking, no cloud concepts yet; Strictly adhere to defined scope boundaries.
 
-### [PRINCIPLE_6_NAME]
+### VI. Technology Standards
 
+Python 3.13+ must be used for all implementations; UV for environment management; Console-based interface only; Follow Python best practices and standards.
 
-[PRINCIPLE__DESCRIPTION]
+## Additional Constraints
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Technology Stack Requirements
+- Python 3.13+ as the primary implementation language
+- UV for dependency management and virtual environments
+- Console-based user interface only (no GUI or web components)
+- In-memory data structures for storage (no persistent storage)
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Scope Boundaries
+- CLI application only (no web or mobile interfaces)
+- In-memory storage (no file I/O or database connections)
+- No asynchronous operations
+- No networking or cloud integration
+- No external API calls
+- Focus on core Todo functionality only
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Specification Requirements
+- All features must be specified before implementation
+- Specifications must include acceptance criteria
+- Changes to scope require updated specifications
+- All implementation must trace back to specifications
+
+### Quality Gates
+- All code must be generated via Claude Code
+- Specifications must be complete before implementation
+- All features must be testable and tested
+- Clean architecture principles must be followed
+- Scope discipline must be maintained
+
+### Review Process
+- All changes must comply with constitution principles
+- Specifications must be validated before implementation
+- Implementation must match specifications
+- Architecture must follow clean principles
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices; All amendments must be documented with proper approval; All development activities must verify compliance with these principles; Complexity must be justified against the core principles; All team members must adhere to these governance rules.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-01-01 | **Last Amended**: 2025-12-26
